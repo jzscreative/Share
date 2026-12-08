@@ -16,7 +16,7 @@
 #gps{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;align-self:center;background:rgba(0,0,0,.72);color:#fff;font-size:13px;padding:6px 10px;border-radius:8px}
 #sheet{position:fixed;left:0;right:0;bottom:0;height:var(--sheet,55vh);background:#fff;z-index:1001;overflow-y:auto;border-radius:14px 14px 0 0;padding:0 10px calc(10px + env(safe-area-inset-bottom))}
 #grip{position:sticky;top:0;z-index:2;background:#fff;height:26px;margin:0 -10px 2px;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:ns-resize}#grip i{width:56px;height:6px;border-radius:3px;background:#9aa3a9}
-.nav{display:flex;gap:8px;align-items:center}
+.nav{display:flex;gap:8px;align-items:center;position:sticky;top:26px;z-index:2;background:#fff;padding-bottom:4px;margin:0 -10px;padding-left:10px;padding-right:10px}
 .nav h2{flex:1;margin:0;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nav .btn{background:#eef1f3;box-shadow:none;min-width:48px}
 .duo{display:flex;gap:8px;margin:6px 0}.duo .ph{flex:none;background:#111;border-radius:8px}.duo .ph img{height:24vh;width:auto;max-width:58vw;object-fit:contain}
@@ -47,9 +47,9 @@ textarea{width:100%;font-family:inherit;font-size:16px;min-height:44px;height:44
 <div class="row"><button class="btn" id="pw">Walking order</button><button class="btn" id="pd">Driving order</button></div>
 <div id="pst" style="font-size:14px;min-height:40px"></div><div class="row"><button class="btn" id="pc">Clear plan</button><button class="btn" id="px">Close</button></div></div></div><div id="zoom"><img alt="Night photo, full size"></div>
 <div class="top"><button class="btn" id="layer">Street</button><button class="btn on" id="follow">Follow me</button><div id="gps">Locating…</div><button class="btn" id="pbtn">Plan</button><button class="btn" id="tog">List</button></div>
-<div id="sheet"><div id="grip" aria-label="Drag to resize map"><i></i></div>
+<div id="sheet"><div id="grip" aria-label="Drag to resize map"><i></i></div><div class="nav"><button class="btn" id="prev" aria-label="Previous">◀</button><h2 id="ttl"></h2><button class="btn" id="next" aria-label="Next">▶</button></div>
  <div id="card">
-  <div class="nav"><button class="btn" id="prev" aria-label="Previous">◀</button><h2 id="ttl"></h2><button class="btn" id="next" aria-label="Next">▶</button></div>
+  
   <div class="place" id="place"></div>
   <div class="go" id="go">Turn on location to see distance</div>
   <div class="duo"><div class="ph"><img id="img" alt="Night photo of the fixture"></div><div class="side"><div class="stats"><div class="lux"><b id="fc"></b><span>fc (<span id="lux"></span> lux)</span></div><div><b id="cct"></b><span>CCT</span></div><div><b id="cri"></b><span>CRI</span></div></div><label class="done"><input type="checkbox" id="done"> Day photo done</label></div></div>
@@ -58,7 +58,7 @@ textarea{width:100%;font-family:inherit;font-size:16px;min-height:44px;height:44
   <div class="row"><button class="btn" id="route">Show route</button><a class="btn" id="dir" target="_blank" rel="noopener">Google Maps</a><button class="btn" id="copy">Copy all notes</button></div>
  </div>
  <div id="list"></div>
- <div class="place">Purple line = planned route. Numbers before labels = planned order. Target = big red dot with pulsing ring and yellow label; its yellow ring = where you stood at night. Small dots = other fixtures (green = done). Blue dot = you.</div><div class="ver">Rochester daytime photo walk · v6 · 8 Dec 2026 11:40 · Pole dots are estimates and can be off by up to about 10 m.</div>
+ <div class="place">Purple line = planned route. Numbers before labels = planned order. Target = big red dot with pulsing ring and yellow label; its yellow ring = where you stood at night. Small dots = other fixtures (green = done). Blue dot = you.</div><div class="ver">Rochester daytime photo walk · v7 · 8 Dec 2026 11:45 · Pole dots are estimates and can be off by up to about 10 m.</div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>{

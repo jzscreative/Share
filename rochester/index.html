@@ -8,28 +8,29 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#111;background:#000}
-#map{position:fixed;inset:0;bottom:var(--sheet,66vh)}
+#map{position:fixed;inset:0;bottom:var(--sheet,55vh)}
 .top{position:fixed;top:env(safe-area-inset-top);left:0;right:0;z-index:1000;display:flex;gap:6px;padding:8px;pointer-events:none}
 .top>*{pointer-events:auto}
 .btn{border:0;border-radius:10px;background:rgba(255,255,255,.95);color:#111;font:600 15px/1 inherit;padding:0 12px;min-height:42px;box-shadow:0 1px 4px rgba(0,0,0,.35)}
 .btn.on{background:#e8251a;color:#fff}
 #gps{flex:1;align-self:center;background:rgba(0,0,0,.72);color:#fff;font-size:13px;padding:6px 10px;border-radius:8px}
-#sheet{position:fixed;left:0;right:0;bottom:0;height:var(--sheet,66vh);background:#fff;z-index:1001;overflow-y:auto;border-radius:14px 14px 0 0;padding:8px 10px calc(10px + env(safe-area-inset-bottom))}
+#sheet{position:fixed;left:0;right:0;bottom:0;height:var(--sheet,55vh);background:#fff;z-index:1001;overflow-y:auto;border-radius:14px 14px 0 0;padding:0 10px calc(10px + env(safe-area-inset-bottom))}
+#grip{position:sticky;top:0;z-index:2;background:#fff;height:26px;margin:0 -10px 2px;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:ns-resize}#grip i{width:56px;height:6px;border-radius:3px;background:#9aa3a9}
 .nav{display:flex;gap:8px;align-items:center}
 .nav h2{flex:1;margin:0;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nav .btn{background:#eef1f3;box-shadow:none;min-width:48px}
-.duo{display:flex;gap:8px;margin:6px 0}.duo .ph{flex:1.5;min-width:0}.duo .ph img{height:30vh;object-fit:cover}.side{flex:1;display:flex;flex-direction:column;gap:6px;min-width:0}
+.duo{display:flex;gap:8px;margin:6px 0}.duo .ph{flex:1.5;min-width:0}.duo .ph img{height:19vh;object-fit:cover}.side{flex:1;display:flex;flex-direction:column;gap:4px;min-width:0}
 .stats{display:contents}
-.stats div{flex:1;background:#eef1f3;border-radius:8px;padding:4px;text-align:center;display:flex;flex-direction:column;justify-content:center}
-.stats b{display:block;font-size:20px}.stats span{font-size:12px;color:#555}
+.stats div{flex:1;background:#eef1f3;border-radius:8px;padding:2px 4px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.stats b{display:block;font-size:17px;line-height:1.1}.stats span{font-size:11px;color:#555}
 .lux{background:#ffd84a!important}
-.go{background:#16191c;color:#fff;border-radius:10px;padding:7px 10px;margin:6px 0;font-size:15px;line-height:1.35}.go .turn{color:#ffd84a}
-.go b{font-size:18px}
+.go{background:#16191c;color:#fff;border-radius:10px;padding:5px 10px;margin:4px 0;font-size:14px;line-height:1.35}.go div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.go .turn{color:#ffd84a}
+.go b{font-size:16px}
 .place{font-size:13px;color:#444;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ph img{width:100%;border-radius:8px;display:block}
 .note{font-size:13px;color:#a00;margin:4px 0}
-label.done{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;min-height:44px;background:#eef1f3;border-radius:8px;padding:0 6px}
-label.done input{width:28px;height:28px}
+label.done{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;min-height:36px;background:#eef1f3;border-radius:8px;padding:0 6px}
+label.done input{width:24px;height:24px}
 textarea{width:100%;font-family:inherit;font-size:16px;min-height:44px;height:44px;border:1px solid #bbb;border-radius:8px;padding:8px}
 .row{display:flex;gap:8px;margin:6px 0}.row .btn{flex:1;font-size:14px;padding:0 6px;white-space:nowrap;background:#eef1f3;box-shadow:none;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center}
 #list{display:none}
@@ -42,18 +43,18 @@ textarea{width:100%;font-family:inherit;font-size:16px;min-height:44px;height:44
 </style></head><body>
 <div id="map"></div>
 <div class="top"><button class="btn" id="layer">Street</button><button class="btn on" id="follow">Follow me</button><div id="gps">Waiting for location…</div><button class="btn" id="tog">List</button></div>
-<div id="sheet">
+<div id="sheet"><div id="grip" aria-label="Drag to resize map"><i></i></div>
  <div id="card">
   <div class="nav"><button class="btn" id="prev" aria-label="Previous">◀</button><h2 id="ttl"></h2><button class="btn" id="next" aria-label="Next">▶</button></div>
   <div class="place" id="place"></div>
   <div class="go" id="go">Turn on location to see distance</div>
-  <div class="duo"><div class="ph"><img id="img" alt="Night photo of the fixture"></div><div class="side"><div class="stats"><div class="lux"><b id="lux"></b><span>lux (<span id="fc"></span> fc)</span></div><div><b id="cct"></b><span>CCT</span></div><div><b id="cri"></b><span>CRI</span></div></div><label class="done"><input type="checkbox" id="done"> Day photo done</label></div></div>
+  <div class="duo"><div class="ph"><img id="img" alt="Night photo of the fixture"></div><div class="side"><div class="stats"><div class="lux"><b id="fc"></b><span>fc (<span id="lux"></span> lux)</span></div><div><b id="cct"></b><span>CCT</span></div><div><b id="cri"></b><span>CRI</span></div></div><label class="done"><input type="checkbox" id="done"> Day photo done</label></div></div>
   <div class="note" id="note"></div><div class="place" id="cap"></div>
     <textarea id="txt" placeholder="Notes: pole height, head type, label, condition…"></textarea>
   <div class="row"><button class="btn" id="route">Show route</button><a class="btn" id="dir" target="_blank" rel="noopener">Google Maps</a><button class="btn" id="copy">Copy all notes</button></div>
  </div>
  <div id="list"></div>
- <div class="place">Yellow ring = where you stood at night. Red dot = estimated pole. Blue dot = you.</div><div class="ver">Rochester daytime photo walk · v2 · 8 Dec 2026 10:55 · Pole dots are estimates and can be off by up to about 10 m.</div>
+ <div class="place">Yellow ring = where you stood at night. Red dot = estimated pole. Blue dot = you.</div><div class="ver">Rochester daytime photo walk · v3 · 8 Dec 2026 11:15 · Pole dots are estimates and can be off by up to about 10 m.</div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>{
@@ -81,10 +82,8 @@ function draw(){mk.forEach(m=>map.removeLayer(m));mk.length=0;
 function sel_(k){i=(k+F.length)%F.length;st.set('rw-i',i);render();draw();if(me&&follow)frame(true);else map.fitBounds(L.latLngBounds([F[i].pole,F[i].stand].concat(me?[me]:[])).pad(.4),{maxZoom:20})}
 function guide(){if(!F.length)return;const f=F[i];if(!me){$('go').textContent='Turn on location to see distance';return}
  const d=dist(me,f.stand),b=brg(me,f.stand);
- let h='Stand: <b>'+ft(d)+' '+word(b)+'</b>';
- if(f.est)h+=' · Pole: '+ft(dist(me,f.pole))+' '+word(brg(me,f.pole));
- if(f.aim!==null)h+='<br>Aim camera '+f.aim+'° ('+word(f.aim)+'), same as night photo';
- if(routeOn)h+='<br>'+rTxt;
+ let h='<div>Stand <b>'+ft(d)+' '+word(b)+'</b>'+(f.est?' · Pole '+ft(dist(me,f.pole))+' '+word(brg(me,f.pole)):'')+(f.aim!==null?' · Aim '+f.aim+'° '+word(f.aim):'')+'</div>';
+ h+='<div>'+(routeOn?rTxt||'Finding route…':'Route hidden')+'</div>';
  $('go').innerHTML=h;}
 function render(){const f=F[i];$('ttl').textContent=f.n+' · '+f.stop+' · '+f.t;$('place').textContent=f.place;
  $('lux').textContent=f.lux==null?'–':f.lux.toFixed(1);$('fc').textContent=f.fc==null?'–':f.fc.toFixed(1);
@@ -111,11 +110,17 @@ function route(force){if(!routeOn||!me||!F.length){if(!routeOn)rClear();return}
   if(rLine)map.removeLayer(rLine);
   rLine=L.polyline(rt.geometry.coordinates.map(c=>[c[1],c[0]]).concat([f.stand]),{color:'#1a73e8',weight:6,opacity:.85,dashArray:'1 9',lineCap:'round'}).addTo(map);
   const st_=rt.legs[0].steps,nx=st_.find((x,k)=>k>0);
-  rTxt='<span class="turn">Walk '+ft(rt.distance)+' · '+Math.max(1,Math.round(rt.duration/60))+' min'+(nx&&nx.maneuver.type!=='arrive'?' · in '+ft(st_[0].distance)+', '+say(nx):'')+'</span>';
+  rTxt='<span class="turn">'+ft(rt.distance)+' · '+Math.max(1,Math.round(rt.duration/60))+' min'+(nx&&nx.maneuver.type!=='arrive'?' · in '+ft(st_[0].distance)+' '+say(nx):'')+'</span>';
   rKey=f.n;rAt=Date.now();rFrom=a;guide();})
- .catch(()=>{rBusy=false;rTxt='<span class="turn">Route not available here; use Google Maps</span>';rKey=f.n;rAt=Date.now();rFrom=a;guide()})}
+ .catch(()=>{rBusy=false;rTxt='<span class="turn">No route here; use Google Maps</span>';rKey=f.n;rAt=Date.now();rFrom=a;guide()})}
 $('route').textContent=routeOn?'Hide route':'Show route';
 $('route').onclick=()=>{routeOn=!routeOn;st.set('rw-route',routeOn);$('route').textContent=routeOn?'Hide route':'Show route';if(routeOn)route(true);else{rClear();guide()}};
+
+const SH=document.documentElement.style;function setSheet(px,save){const H=window.innerHeight;px=Math.max(H*.2,Math.min(H*.85,px));SH.setProperty('--sheet',Math.round(px)+'px');map.invalidateSize();if(save)st.set('rw-sheet',px/H)}
+{const v=st.get('rw-sheet',null);if(v)setSheet(v*window.innerHeight)}
+{const g=$('grip');let y0=null,h0=0;g.addEventListener('pointerdown',e=>{y0=e.clientY;h0=$('sheet').offsetHeight;g.setPointerCapture(e.pointerId);e.preventDefault()});
+ g.addEventListener('pointermove',e=>{if(y0===null)return;setSheet(h0+(y0-e.clientY),false)});
+ const up=e=>{if(y0===null)return;y0=null;setSheet($('sheet').offsetHeight,true)};g.addEventListener('pointerup',up);g.addEventListener('pointercancel',up);}
 $('list').onclick=e=>{const it=e.target.closest('.it');if(it){sel_(+it.dataset.k);showList(false)}};
 let lv=false;function showList(v){lv=v;$('list').style.display=v?'block':'none';$('card').style.display=v?'none':'block';$('tog').textContent=v?'Card':'List'}
 $('tog').onclick=()=>showList(!lv);

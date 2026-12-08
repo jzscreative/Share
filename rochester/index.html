@@ -39,7 +39,7 @@ textarea{width:100%;font-family:inherit;font-size:16px;min-height:44px;height:44
 #list .it.d{opacity:.45}
 #list .sw{width:16px;height:16px;border:1px solid #000;flex:none}
 .ver{font-size:11px;color:#888;margin-top:12px}
-.lbl{background:rgba(0,0,0,.8);color:#fff;border:0;font-weight:700;font-size:13px;padding:1px 5px;box-shadow:none}.lbl:before{display:none}
+.lbl{background:rgba(0,0,0,.8);color:#fff;border:0;font-weight:700;font-size:13px;padding:1px 5px;box-shadow:none}.lbl:before{display:none}.lbl.dim{background:rgba(0,0,0,.55);font-size:11px;font-weight:600;padding:0 4px}.lbl.tgt{background:#ffd84a;color:#000;font-size:16px;padding:3px 8px;border:2px solid #000}.pulse{width:64px;height:64px;border-radius:50%;border:4px solid #ffd84a;animation:pl 1.4s ease-out infinite}@keyframes pl{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.2);opacity:0}}
 .me{width:20px;height:20px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 2px rgba(26,115,232,.4)}
 </style></head><body>
 <div id="map"></div><div id="zoom"><img alt="Night photo, full size"></div>
@@ -55,7 +55,7 @@ textarea{width:100%;font-family:inherit;font-size:16px;min-height:44px;height:44
   <div class="row"><button class="btn" id="route">Show route</button><a class="btn" id="dir" target="_blank" rel="noopener">Google Maps</a><button class="btn" id="copy">Copy all notes</button></div>
  </div>
  <div id="list"></div>
- <div class="place">Yellow ring = where you stood at night. Red dot = estimated pole. Blue dot = you.</div><div class="ver">Rochester daytime photo walk · v4 · 8 Dec 2026 11:20 · Pole dots are estimates and can be off by up to about 10 m.</div>
+ <div class="place">Target = big red dot with pulsing ring and yellow label; its yellow ring = where you stood at night. Small dots = other fixtures (green = done). Blue dot = you.</div><div class="ver">Rochester daytime photo walk · v5 · 8 Dec 2026 11:25 · Pole dots are estimates and can be off by up to about 10 m.</div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>{
@@ -75,11 +75,14 @@ $('layer').onclick=()=>{sat=!sat;if(sat){map.removeLayer(tO);tS.addTo(map);$('la
 const mk=[];
 let meM=null,meC=null;
 function draw(){mk.forEach(m=>map.removeLayer(m));mk.length=0;
- F.forEach((f,k)=>{const sel=k===i,dn=!!done[f.n];
-  if(f.est){mk.push(L.polyline([f.stand,f.pole],{color:'#fff',weight:2,dashArray:'4 4',opacity:sel?1:.5}).addTo(map));
-   mk.push(L.circleMarker(f.stand,{radius:sel?10:7,color:'#ffd84a',weight:sel?5:3,fillColor:'#000',fillOpacity:.35}).addTo(map).on('click',()=>sel_(k)));}
-  const m=L.circleMarker(f.pole,{radius:sel?12:8,color:dn?'#2e7d32':'#ff0033',weight:sel?5:3,fillColor:dn?'#a5d6a7':'#fff',fillOpacity:1}).addTo(map).on('click',()=>sel_(k));
-  m.bindTooltip(f.n+(dn?' ✓':''),{permanent:true,direction:'right',offset:[10,0],className:'lbl'});mk.push(m);});}
+ const one=(f,k,sel)=>{const dn=!!done[f.n];
+  if(sel&&f.est)mk.push(L.polyline([f.stand,f.pole],{color:'#fff',weight:3,dashArray:'4 4'}).addTo(map));
+  if(sel)mk.push(L.marker(f.pole,{icon:L.divIcon({className:'',html:'<div class="pulse"></div>',iconSize:[64,64]}),interactive:false,zIndexOffset:900}).addTo(map));
+  if(sel&&f.est)mk.push(L.circleMarker(f.stand,{radius:11,color:'#ffd84a',weight:5,fillColor:'#000',fillOpacity:.35}).addTo(map));
+  const m=L.circleMarker(f.pole,sel?{radius:13,color:'#ff0033',weight:6,fillColor:'#fff',fillOpacity:1}:{radius:6,color:dn?'#2e7d32':'#ff0033',weight:2,opacity:.75,fillColor:dn?'#a5d6a7':'#fff',fillOpacity:.75}).addTo(map).on('click',()=>sel_(k));
+  m.bindTooltip(sel?'▶ '+f.n+' TARGET':f.n+(dn?' ✓':''),{permanent:true,direction:'right',offset:[sel?16:8,0],className:sel?'lbl tgt':'lbl dim'});mk.push(m);
+  if(sel)m.bringToFront();};
+ F.forEach((f,k)=>{if(k!==i)one(f,k,false)});if(F[i])one(F[i],i,true);}
 function sel_(k){i=(k+F.length)%F.length;st.set('rw-i',i);render();draw();if(me&&follow)frame(true);else map.fitBounds(L.latLngBounds([F[i].pole,F[i].stand].concat(me?[me]:[])).pad(.4),{maxZoom:20})}
 function guide(){if(!F.length)return;const f=F[i];if(!me){$('go').textContent='Turn on location to see distance';return}
  const d=dist(me,f.stand),b=brg(me,f.stand);

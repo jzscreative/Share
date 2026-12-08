@@ -1,0 +1,442 @@
+[
+{
+"n": "FX01",
+"stop": "S02",
+"place": "Intercampus Drive by Goergen Hall and Central Utilities Lot",
+"t": "16:58",
+"cct": 4039,
+"cri": 87.7,
+"lux": 65.63,
+"fc": 6.1,
+"stand": [
+43.124958,
+-77.628958
+],
+"pole": [
+43.1250093,
+-77.6289352
+],
+"est": true,
+"aim": 19,
+"photo": "IMG_6337",
+"note": ""
+},
+{
+"n": "FX02",
+"stop": "S02",
+"place": "Intercampus Drive by Goergen Hall and Central Utilities Lot",
+"t": "17:01",
+"cct": 4185,
+"cri": 96.8,
+"lux": 29.65,
+"fc": 2.755,
+"stand": [
+43.1249111,
+-77.6291361
+],
+"pole": [
+43.1248827,
+-77.6290733
+],
+"est": true,
+"aim": 121,
+"photo": "IMG_6340",
+"note": ""
+},
+{
+"n": "FX03",
+"stop": "S02",
+"place": "Intercampus Drive by Goergen Hall and Central Utilities Lot",
+"t": "17:02",
+"cct": 1930,
+"cri": 13.2,
+"lux": 66.61,
+"fc": 6.191,
+"stand": [
+43.124598,
+-77.62996
+],
+"pole": [
+43.1246453,
+-77.6299246
+],
+"est": true,
+"aim": 29,
+"photo": "IMG_6345",
+"note": ""
+},
+{
+"n": "FX04",
+"stop": "S03",
+"place": "Elmwood Avenue at Intercampus Drive, curved path and Bridge Lot",
+"t": "17:04",
+"cct": 4020,
+"cri": 77.2,
+"lux": 71.85,
+"fc": 6.678,
+"stand": [
+43.123442,
+-77.630335
+],
+"pole": [
+43.1234005,
+-77.6303822
+],
+"est": true,
+"aim": 309,
+"photo": "IMG_6351",
+"note": ""
+},
+{
+"n": "FX05",
+"stop": "S03",
+"place": "Elmwood Avenue at Intercampus Drive, curved path and Bridge Lot",
+"t": "17:05",
+"cct": 4295,
+"cri": 79.0,
+"lux": 31.74,
+"fc": 2.95,
+"stand": [
+43.123153,
+-77.630581
+],
+"pole": [
+43.1231009,
+-77.6305623
+],
+"est": true,
+"aim": 259,
+"photo": "IMG_6355",
+"note": ""
+},
+{
+"n": "FX06",
+"stop": "S04",
+"place": "Elmwood Avenue path pole near the Genesee Valley Park bus stop",
+"t": "17:10",
+"cct": 3380,
+"cri": 81.7,
+"lux": 10.68,
+"fc": 0.992,
+"stand": [
+43.123624,
+-77.631451
+],
+"pole": [
+43.1235976,
+-77.6315154
+],
+"est": true,
+"aim": 236,
+"photo": "IMG_6357",
+"note": ""
+},
+{
+"n": "FX07",
+"stop": "S05",
+"place": "Elmwood Avenue sidewalk with railing at the Genesee Valley Park bus stop",
+"t": "17:13",
+"cct": 3992,
+"cri": 74.2,
+"lux": 69.46,
+"fc": 6.456,
+"stand": [
+43.123864,
+-77.631978
+],
+"pole": [
+43.1238832,
+-77.632047
+],
+"est": true,
+"aim": 290,
+"photo": "IMG_6362",
+"note": ""
+},
+{
+"n": "FX08",
+"stop": "S06",
+"place": "Path along stone wall on Elmwood Avenue by Trustee Lot",
+"t": "17:17",
+"cct": 3057,
+"cri": 73.0,
+"lux": 23.79,
+"fc": 2.211,
+"stand": [
+43.123745,
+-77.630961
+],
+"pole": [
+43.1237129,
+-77.6309016
+],
+"est": true,
+"aim": 121,
+"photo": "IMG_6365",
+"note": ""
+},
+{
+"n": "FX09",
+"stop": "S08",
+"place": "Lattimore Lot by Strong Auditorium and Todd Union",
+"t": "17:47",
+"cct": 3921,
+"cri": 64.3,
+"lux": 13.86,
+"fc": 1.288,
+"stand": [
+43.128111,
+-77.631282
+],
+"pole": [
+43.1281042,
+-77.6312087
+],
+"est": true,
+"aim": 96,
+"photo": "IMG_6394",
+"note": ""
+},
+{
+"n": "FX10",
+"stop": "S09",
+"place": "Quad lantern by Lattimore and Dewey Halls, facing Rush Rhees Library",
+"t": "17:49",
+"cct": 3766,
+"cri": 71.7,
+"lux": 10.49,
+"fc": 0.975,
+"stand": [
+43.127674,
+-77.630813
+],
+"pole": [
+43.1277199,
+-77.6308516
+],
+"est": true,
+"aim": 1,
+"photo": "IMG_6401",
+"note": ""
+},
+{
+"n": "FX11",
+"stop": "S10",
+"place": "Ground uplights at Rush Rhees Library",
+"t": "17:57",
+"cct": 2633,
+"cri": 81.9,
+"lux": 13.01,
+"fc": 1.209,
+"stand": [
+43.128213,
+-77.628982
+],
+"pole": [
+43.1282323,
+-77.6290078
+],
+"est": true,
+"aim": 36,
+"photo": "IMG_6418",
+"note": ""
+},
+{
+"n": "FX12",
+"stop": "S11",
+"place": "Meliora Hall covered walkway and poles, Library Road",
+"t": "18:03",
+"cct": 2919,
+"cri": 82.0,
+"lux": 253.24,
+"fc": 23.535,
+"stand": [
+43.127969,
+-77.627736
+],
+"pole": [
+43.1279665,
+-77.6277179
+],
+"est": true,
+"aim": 103,
+"photo": "IMG_6431",
+"note": ""
+},
+{
+"n": "FX13",
+"stop": "S11",
+"place": "Meliora Hall covered walkway and poles, Library Road",
+"t": "18:05",
+"cct": 4018,
+"cri": 76.9,
+"lux": 41.96,
+"fc": 3.899,
+"stand": [
+43.127736,
+-77.627507
+],
+"pole": [
+43.1277068,
+-77.6275691
+],
+"est": true,
+"aim": 236,
+"photo": "IMG_6435",
+"note": ""
+},
+{
+"n": "FX14",
+"stop": "S11",
+"place": "Meliora Hall covered walkway and poles, Library Road",
+"t": "18:05",
+"cct": 1694,
+"cri": 16.3,
+"lux": 74.92,
+"fc": 6.963,
+"stand": [
+43.127544,
+-77.627796
+],
+"pole": [
+43.1275879,
+-77.6277532
+],
+"est": true,
+"aim": 118,
+"photo": "IMG_6441",
+"note": ""
+},
+{
+"n": "FX15",
+"stop": "S11",
+"place": "Meliora Hall covered walkway and poles, Library Road",
+"t": "18:06",
+"cct": 4558,
+"cri": 79.8,
+"lux": 32.7,
+"fc": 3.039,
+"stand": [
+43.127498,
+-77.627831
+],
+"pole": [
+43.127498,
+-77.627831
+],
+"est": false,
+"aim": 154,
+"photo": "IMG_6437",
+"note": "Which pole in the photo is FX15 is not confirmed."
+},
+{
+"n": "FX16",
+"stop": "S12",
+"place": "Library Road parking lot pole",
+"t": "18:07",
+"cct": 3853,
+"cri": 72.2,
+"lux": 42.27,
+"fc": 3.928,
+"stand": [
+43.128024,
+-77.6274
+],
+"pole": [
+43.1280761,
+-77.6273809
+],
+"est": true,
+"aim": 45,
+"photo": "IMG_6444",
+"note": ""
+},
+{
+"n": "FX17",
+"stop": "S13",
+"place": "Graham Smith Plaza stairs by Frederick Douglass Commons",
+"t": "18:16",
+"cct": 3756,
+"cri": 75.3,
+"lux": 71.04,
+"fc": 6.602,
+"stand": [
+43.128959,
+-77.629184
+],
+"pole": [
+43.1289059,
+-77.6291965
+],
+"est": true,
+"aim": 190,
+"photo": "IMG_6458",
+"note": ""
+},
+{
+"n": "FX18",
+"stop": "S14",
+"place": "City poles on Joseph C. Wilson Boulevard, north of campus",
+"t": "18:25",
+"cct": 3825,
+"cri": 74.2,
+"lux": 15.25,
+"fc": 1.417,
+"stand": [
+43.134562,
+-77.618588
+],
+"pole": [
+43.1345869,
+-77.6186535
+],
+"est": true,
+"aim": 297,
+"photo": "IMG_6460",
+"note": ""
+},
+{
+"n": "FX19",
+"stop": "S14",
+"place": "City poles on Joseph C. Wilson Boulevard, north of campus",
+"t": "18:26",
+"cct": 3864,
+"cri": 74.6,
+"lux": 2.723,
+"fc": 0.253,
+"stand": [
+43.134772,
+-77.618469
+],
+"pole": [
+43.134772,
+-77.618469
+],
+"est": false,
+"aim": 268,
+"photo": "IMG_6461",
+"note": "Probable pole (photo 29 s before the reading)."
+},
+{
+"n": "FX20",
+"stop": "S15",
+"place": "Science quad acorns by Wallis Lot and Hutchison Road (meeting building)",
+"t": "18:40",
+"cct": 3685,
+"cri": 74.5,
+"lux": 42.45,
+"fc": 3.945,
+"stand": [
+43.126011,
+-77.630748
+],
+"pole": [
+43.1260405,
+-77.6308098
+],
+"est": true,
+"aim": 274,
+"photo": "IMG_6473",
+"note": ""
+}
+]

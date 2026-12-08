@@ -8,29 +8,30 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#111;background:#000}
-#map{position:fixed;inset:0;bottom:var(--sheet,46vh)}
+#map{position:fixed;inset:0;bottom:var(--sheet,66vh)}
 .top{position:fixed;top:env(safe-area-inset-top);left:0;right:0;z-index:1000;display:flex;gap:6px;padding:8px;pointer-events:none}
 .top>*{pointer-events:auto}
 .btn{border:0;border-radius:10px;background:rgba(255,255,255,.95);color:#111;font:600 15px/1 inherit;padding:0 12px;min-height:42px;box-shadow:0 1px 4px rgba(0,0,0,.35)}
 .btn.on{background:#e8251a;color:#fff}
 #gps{flex:1;align-self:center;background:rgba(0,0,0,.72);color:#fff;font-size:13px;padding:6px 10px;border-radius:8px}
-#sheet{position:fixed;left:0;right:0;bottom:0;height:var(--sheet,46vh);background:#fff;z-index:1001;overflow-y:auto;border-radius:14px 14px 0 0;padding:10px 12px calc(14px + env(safe-area-inset-bottom))}
+#sheet{position:fixed;left:0;right:0;bottom:0;height:var(--sheet,66vh);background:#fff;z-index:1001;overflow-y:auto;border-radius:14px 14px 0 0;padding:8px 10px calc(10px + env(safe-area-inset-bottom))}
 .nav{display:flex;gap:8px;align-items:center}
-.nav h2{flex:1;margin:0;font-size:22px}
+.nav h2{flex:1;margin:0;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nav .btn{background:#eef1f3;box-shadow:none;min-width:48px}
-.stats{display:flex;gap:6px;margin:8px 0}
-.stats div{flex:1;background:#eef1f3;border-radius:8px;padding:6px;text-align:center}
+.duo{display:flex;gap:8px;margin:6px 0}.duo .ph{flex:1.5;min-width:0}.duo .ph img{height:30vh;object-fit:cover}.side{flex:1;display:flex;flex-direction:column;gap:6px;min-width:0}
+.stats{display:contents}
+.stats div{flex:1;background:#eef1f3;border-radius:8px;padding:4px;text-align:center;display:flex;flex-direction:column;justify-content:center}
 .stats b{display:block;font-size:20px}.stats span{font-size:12px;color:#555}
 .lux{background:#ffd84a!important}
-.go{background:#16191c;color:#fff;border-radius:10px;padding:10px 12px;margin:8px 0;font-size:17px}
-.go b{font-size:22px}
-.place{font-size:14px;color:#444}
+.go{background:#16191c;color:#fff;border-radius:10px;padding:7px 10px;margin:6px 0;font-size:15px;line-height:1.35}.go .turn{color:#ffd84a}
+.go b{font-size:18px}
+.place{font-size:13px;color:#444;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ph img{width:100%;border-radius:8px;display:block}
 .note{font-size:13px;color:#a00;margin:4px 0}
-label.done{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:600;margin:10px 0;min-height:44px}
+label.done{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;min-height:44px;background:#eef1f3;border-radius:8px;padding:0 6px}
 label.done input{width:28px;height:28px}
-textarea{width:100%;font:16px inherit;min-height:64px;border:1px solid #bbb;border-radius:8px;padding:8px}
-.row{display:flex;gap:8px;margin:8px 0}.row .btn{flex:1;background:#eef1f3;box-shadow:none;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center}
+textarea{width:100%;font-family:inherit;font-size:16px;min-height:44px;height:44px;border:1px solid #bbb;border-radius:8px;padding:8px}
+.row{display:flex;gap:8px;margin:6px 0}.row .btn{flex:1;font-size:14px;padding:0 6px;white-space:nowrap;background:#eef1f3;box-shadow:none;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center}
 #list{display:none}
 #list .it{display:flex;gap:10px;align-items:center;padding:10px 4px;border-bottom:1px solid #e3e3e3;font-size:16px}
 #list .it.d{opacity:.45}
@@ -46,16 +47,13 @@ textarea{width:100%;font:16px inherit;min-height:64px;border:1px solid #bbb;bord
   <div class="nav"><button class="btn" id="prev" aria-label="Previous">◀</button><h2 id="ttl"></h2><button class="btn" id="next" aria-label="Next">▶</button></div>
   <div class="place" id="place"></div>
   <div class="go" id="go">Turn on location to see distance</div>
-  <div class="stats"><div class="lux"><b id="lux"></b><span>lux (<span id="fc"></span> fc)</span></div><div><b id="cct"></b><span>CCT</span></div><div><b id="cri"></b><span>CRI</span></div></div>
-  <div class="note" id="note"></div>
-  <div class="ph"><img id="img" alt="Night photo of the fixture"></div>
-  <div class="place" id="cap"></div>
-  <label class="done"><input type="checkbox" id="done"> Daytime photo taken</label>
-  <textarea id="txt" placeholder="Notes: pole height, head type, label, condition…"></textarea>
-  <div class="row"><a class="btn" id="dir" target="_blank" rel="noopener">Walking directions</a><button class="btn" id="copy">Copy all notes</button></div>
+  <div class="duo"><div class="ph"><img id="img" alt="Night photo of the fixture"></div><div class="side"><div class="stats"><div class="lux"><b id="lux"></b><span>lux (<span id="fc"></span> fc)</span></div><div><b id="cct"></b><span>CCT</span></div><div><b id="cri"></b><span>CRI</span></div></div><label class="done"><input type="checkbox" id="done"> Day photo done</label></div></div>
+  <div class="note" id="note"></div><div class="place" id="cap"></div>
+    <textarea id="txt" placeholder="Notes: pole height, head type, label, condition…"></textarea>
+  <div class="row"><button class="btn" id="route">Show route</button><a class="btn" id="dir" target="_blank" rel="noopener">Google Maps</a><button class="btn" id="copy">Copy all notes</button></div>
  </div>
  <div id="list"></div>
- <div class="place">Yellow ring = where you stood at night. Red dot = estimated pole. Blue dot = you.</div><div class="ver">Rochester daytime photo walk · v1 · 8 Dec 2026 · Pole dots are estimates and can be off by up to about 10 m.</div>
+ <div class="place">Yellow ring = where you stood at night. Red dot = estimated pole. Blue dot = you.</div><div class="ver">Rochester daytime photo walk · v2 · 8 Dec 2026 10:55 · Pole dots are estimates and can be off by up to about 10 m.</div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>{
@@ -80,23 +78,44 @@ function draw(){mk.forEach(m=>map.removeLayer(m));mk.length=0;
    mk.push(L.circleMarker(f.stand,{radius:sel?10:7,color:'#ffd84a',weight:sel?5:3,fillColor:'#000',fillOpacity:.35}).addTo(map).on('click',()=>sel_(k)));}
   const m=L.circleMarker(f.pole,{radius:sel?12:8,color:dn?'#2e7d32':'#ff0033',weight:sel?5:3,fillColor:dn?'#a5d6a7':'#fff',fillOpacity:1}).addTo(map).on('click',()=>sel_(k));
   m.bindTooltip(f.n+(dn?' ✓':''),{permanent:true,direction:'right',offset:[10,0],className:'lbl'});mk.push(m);});}
-function sel_(k){i=(k+F.length)%F.length;st.set('rw-i',i);render();draw();follow=false;$('follow').classList.remove('on');map.fitBounds(L.latLngBounds([F[i].pole,F[i].stand].concat(me?[me]:[])).pad(.4),{maxZoom:20})}
+function sel_(k){i=(k+F.length)%F.length;st.set('rw-i',i);render();draw();if(me&&follow)frame(true);else map.fitBounds(L.latLngBounds([F[i].pole,F[i].stand].concat(me?[me]:[])).pad(.4),{maxZoom:20})}
 function guide(){if(!F.length)return;const f=F[i];if(!me){$('go').textContent='Turn on location to see distance';return}
  const d=dist(me,f.stand),b=brg(me,f.stand);
- let h='Stand spot: <b>'+ft(d)+' '+word(b)+'</b>';
- if(f.est)h+='<br>Pole: '+ft(dist(me,f.pole))+' '+word(brg(me,f.pole));
- if(f.aim!==null)h+='<br>Night photo aimed '+f.aim+'° ('+word(f.aim)+')';
+ let h='Stand: <b>'+ft(d)+' '+word(b)+'</b>';
+ if(f.est)h+=' · Pole: '+ft(dist(me,f.pole))+' '+word(brg(me,f.pole));
+ if(f.aim!==null)h+='<br>Aim camera '+f.aim+'° ('+word(f.aim)+'), same as night photo';
+ if(routeOn)h+='<br>'+rTxt;
  $('go').innerHTML=h;}
 function render(){const f=F[i];$('ttl').textContent=f.n+' · '+f.stop+' · '+f.t;$('place').textContent=f.place;
  $('lux').textContent=f.lux==null?'–':f.lux.toFixed(1);$('fc').textContent=f.fc==null?'–':f.fc.toFixed(1);
  $('cct').innerHTML=f.cct.toLocaleString()+' <span style="display:inline-block;width:12px;height:12px;border:1px solid #000;background:'+col(f.cct)+'"></span>';$('cri').textContent=f.cri;
  $('note').textContent=(f.est?'':'No camera heading: the yellow stand ring and the pole dot are the same point. ')+f.note;
- $('img').src='img/'+f.n+'.jpg';$('cap').textContent='Night photo '+f.photo+', 7 Dec 2026';
+ $('img').src='img/'+f.n+'.jpg';$('cap').textContent='Night photo '+f.photo+', 7 Dec 2026'+(f.est?'':'');
  $('done').checked=!!done[f.n];$('txt').value=notes[f.n]||'';
  $('dir').href='https://www.google.com/maps/dir/?api=1&travelmode=walking&destination='+f.stand[0]+','+f.stand[1];
- guide();list();}
+ guide();list();route(true);}
 function list(){if(!F.length)return;const o=F.map((f,k)=>({f,k,d:me?dist(me,f.stand):k})).sort((a,b)=>a.d-b.d);
  $('list').innerHTML='<p><b>'+Object.keys(done).filter(k=>done[k]).length+' of '+F.length+' done</b>'+(me?' · nearest first':'')+'</p>'+o.map(x=>'<div class="it'+(done[x.f.n]?' d':'')+'" data-k="'+x.k+'"><span class="sw" style="background:'+col(x.f.cct)+'"></span><b>'+x.f.n+'</b><span style="flex:1">'+x.f.stop+' · '+x.f.cct+' K</span><span>'+(me?ft(x.d):'')+(done[x.f.n]?' ✓':'')+'</span></div>').join('');}
+
+let routeOn=st.get('rw-route',true),rLine=null,rKey='',rAt=0,rFrom=null,rTxt='',rBusy=false;
+const say=s=>{const m=s.maneuver,t=m.type,mod=m.modifier||'',nm=s.name?' onto '+s.name:'';
+ if(t==='arrive')return 'arrive';if(t==='turn'||t==='end of road'||t==='fork')return 'turn '+mod+nm;
+ if(t==='continue'||t==='new name')return 'continue '+(mod&&mod!=='straight'?mod:'straight')+nm;
+ return (mod?'go '+mod:t)+nm};
+function rClear(){if(rLine){map.removeLayer(rLine);rLine=null}rTxt='';rKey=''}
+function route(force){if(!routeOn||!me||!F.length){if(!routeOn)rClear();return}
+ const f=F[i];if(!force&&rKey===f.n&&rFrom&&dist(rFrom,me)<20&&Date.now()-rAt<90000)return;
+ if(rBusy)return;rBusy=true;const a=me.slice();
+ fetch('https://routing.openstreetmap.de/routed-foot/route/v1/foot/'+a[1]+','+a[0]+';'+f.stand[1]+','+f.stand[0]+'?overview=full&geometries=geojson&steps=true')
+ .then(r=>r.json()).then(d=>{rBusy=false;if(d.code!=='Ok'||!d.routes.length)throw 0;const rt=d.routes[0];
+  if(rLine)map.removeLayer(rLine);
+  rLine=L.polyline(rt.geometry.coordinates.map(c=>[c[1],c[0]]).concat([f.stand]),{color:'#1a73e8',weight:6,opacity:.85,dashArray:'1 9',lineCap:'round'}).addTo(map);
+  const st_=rt.legs[0].steps,nx=st_.find((x,k)=>k>0);
+  rTxt='<span class="turn">Walk '+ft(rt.distance)+' · '+Math.max(1,Math.round(rt.duration/60))+' min'+(nx&&nx.maneuver.type!=='arrive'?' · in '+ft(st_[0].distance)+', '+say(nx):'')+'</span>';
+  rKey=f.n;rAt=Date.now();rFrom=a;guide();})
+ .catch(()=>{rBusy=false;rTxt='<span class="turn">Route not available here; use Google Maps</span>';rKey=f.n;rAt=Date.now();rFrom=a;guide()})}
+$('route').textContent=routeOn?'Hide route':'Show route';
+$('route').onclick=()=>{routeOn=!routeOn;st.set('rw-route',routeOn);$('route').textContent=routeOn?'Hide route':'Show route';if(routeOn)route(true);else{rClear();guide()}};
 $('list').onclick=e=>{const it=e.target.closest('.it');if(it){sel_(+it.dataset.k);showList(false)}};
 let lv=false;function showList(v){lv=v;$('list').style.display=v?'block':'none';$('card').style.display=v?'none':'block';$('tog').textContent=v?'Card':'List'}
 $('tog').onclick=()=>showList(!lv);
@@ -104,16 +123,17 @@ $('prev').onclick=()=>sel_(i-1);$('next').onclick=()=>sel_(i+1);
 $('done').onchange=e=>{done[F[i].n]=e.target.checked;st.set('rw-done',done);draw();list()};
 $('txt').oninput=e=>{notes[F[i].n]=e.target.value;st.set('rw-notes',notes)};
 $('copy').onclick=async()=>{const t=F.map(f=>f.n+' ('+f.stop+')'+(done[f.n]?' [done]':'')+': '+(notes[f.n]||'')).join('\n');try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied'}catch(e){$('copy').textContent='Copy failed'}setTimeout(()=>$('copy').textContent='Copy all notes',2000)};
-$('follow').onclick=()=>{follow=!follow;$('follow').classList.toggle('on',follow);if(follow&&me)map.setView(me,Math.max(map.getZoom(),18))};
+let fAt=0;function frame(force){if(!me||!F.length)return;if(!force&&Date.now()-fAt<8000)return;fAt=Date.now();map.fitBounds(L.latLngBounds([me,F[i].stand,F[i].pole]).pad(.25),{maxZoom:19,animate:false})}
+$('follow').onclick=()=>{follow=!follow;$('follow').classList.toggle('on',follow);if(follow)frame(true)};
 map.on('dragstart',()=>{follow=false;$('follow').classList.remove('on')});
 if('geolocation' in navigator){navigator.geolocation.watchPosition(p=>{me=[p.coords.latitude,p.coords.longitude];const a=Math.round(p.coords.accuracy);
   $('gps').textContent='You are here ±'+ft(a);
   if(!meM){meM=L.marker(me,{icon:L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[20,20]}),zIndexOffset:1000}).addTo(map);meC=L.circle(me,{radius:a,color:'#1a73e8',weight:1,fillOpacity:.1}).addTo(map)}
   else{meM.setLatLng(me);meC.setLatLng(me).setRadius(a)}
-  if(follow)map.setView(me,Math.max(map.getZoom(),18));guide();if(lv)list();},
+  if(follow)frame();guide();route();if(lv)list();},
  e=>{$('gps').textContent='Location off: '+e.message},{enableHighAccuracy:true,maximumAge:2000,timeout:20000})}
 else $('gps').textContent='This browser has no location';
-function refit(){map.invalidateSize();if(!F.length)return;if(me&&follow)map.setView(me,18);else sel_fit()}
+function refit(){map.invalidateSize();if(!F.length)return;if(me&&follow)frame(true);else sel_fit()}
 function sel_fit(){map.fitBounds(L.latLngBounds([F[i].pole,F[i].stand].concat(me?[me]:[])).pad(.4),{maxZoom:20})}
 new MutationObserver(refit).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 window.addEventListener('resize',()=>map.invalidateSize());

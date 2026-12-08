@@ -19,7 +19,8 @@
 .nav{display:flex;gap:8px;align-items:center}
 .nav h2{flex:1;margin:0;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nav .btn{background:#eef1f3;box-shadow:none;min-width:48px}
-.duo{display:flex;gap:8px;margin:6px 0}.duo .ph{flex:1.5;min-width:0}.duo .ph img{height:19vh;object-fit:cover}.side{flex:1;display:flex;flex-direction:column;gap:4px;min-width:0}
+.duo{display:flex;gap:8px;margin:6px 0}.duo .ph{flex:none;background:#111;border-radius:8px}.duo .ph img{height:24vh;width:auto;max-width:58vw;object-fit:contain}
+#zoom{display:none;position:fixed;inset:0;z-index:3000;background:#000;align-items:center;justify-content:center}#zoom img{max-width:100%;max-height:100%}#zoom.on{display:flex}.side{flex:1;display:flex;flex-direction:column;gap:4px;min-width:0}
 .stats{display:contents}
 .stats div{flex:1;background:#eef1f3;border-radius:8px;padding:2px 4px;text-align:center;display:flex;flex-direction:column;justify-content:center}
 .stats b{display:block;font-size:17px;line-height:1.1}.stats span{font-size:11px;color:#555}
@@ -41,7 +42,7 @@ textarea{width:100%;font-family:inherit;font-size:16px;min-height:44px;height:44
 .lbl{background:rgba(0,0,0,.8);color:#fff;border:0;font-weight:700;font-size:13px;padding:1px 5px;box-shadow:none}.lbl:before{display:none}
 .me{width:20px;height:20px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 2px rgba(26,115,232,.4)}
 </style></head><body>
-<div id="map"></div>
+<div id="map"></div><div id="zoom"><img alt="Night photo, full size"></div>
 <div class="top"><button class="btn" id="layer">Street</button><button class="btn on" id="follow">Follow me</button><div id="gps">Waiting for location…</div><button class="btn" id="tog">List</button></div>
 <div id="sheet"><div id="grip" aria-label="Drag to resize map"><i></i></div>
  <div id="card">
@@ -54,7 +55,7 @@ textarea{width:100%;font-family:inherit;font-size:16px;min-height:44px;height:44
   <div class="row"><button class="btn" id="route">Show route</button><a class="btn" id="dir" target="_blank" rel="noopener">Google Maps</a><button class="btn" id="copy">Copy all notes</button></div>
  </div>
  <div id="list"></div>
- <div class="place">Yellow ring = where you stood at night. Red dot = estimated pole. Blue dot = you.</div><div class="ver">Rochester daytime photo walk · v3 · 8 Dec 2026 11:15 · Pole dots are estimates and can be off by up to about 10 m.</div>
+ <div class="place">Yellow ring = where you stood at night. Red dot = estimated pole. Blue dot = you.</div><div class="ver">Rochester daytime photo walk · v4 · 8 Dec 2026 11:20 · Pole dots are estimates and can be off by up to about 10 m.</div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>{
@@ -89,7 +90,7 @@ function render(){const f=F[i];$('ttl').textContent=f.n+' · '+f.stop+' · '+f.t
  $('lux').textContent=f.lux==null?'–':f.lux.toFixed(1);$('fc').textContent=f.fc==null?'–':f.fc.toFixed(1);
  $('cct').innerHTML=f.cct.toLocaleString()+' <span style="display:inline-block;width:12px;height:12px;border:1px solid #000;background:'+col(f.cct)+'"></span>';$('cri').textContent=f.cri;
  $('note').textContent=(f.est?'':'No camera heading: the yellow stand ring and the pole dot are the same point. ')+f.note;
- $('img').src='img/'+f.n+'.jpg';$('cap').textContent='Night photo '+f.photo+', 7 Dec 2026'+(f.est?'':'');
+ $('img').src='img/'+f.n+'.jpg';$('cap').textContent='Night photo '+f.photo+', 7 Dec 2026 · tap photo to enlarge'+(f.est?'':'');
  $('done').checked=!!done[f.n];$('txt').value=notes[f.n]||'';
  $('dir').href='https://www.google.com/maps/dir/?api=1&travelmode=walking&destination='+f.stand[0]+','+f.stand[1];
  guide();list();route(true);}
@@ -121,6 +122,7 @@ const SH=document.documentElement.style;function setSheet(px,save){const H=windo
 {const g=$('grip');let y0=null,h0=0;g.addEventListener('pointerdown',e=>{y0=e.clientY;h0=$('sheet').offsetHeight;g.setPointerCapture(e.pointerId);e.preventDefault()});
  g.addEventListener('pointermove',e=>{if(y0===null)return;setSheet(h0+(y0-e.clientY),false)});
  const up=e=>{if(y0===null)return;y0=null;setSheet($('sheet').offsetHeight,true)};g.addEventListener('pointerup',up);g.addEventListener('pointercancel',up);}
+$('img').onclick=()=>{$('zoom').querySelector('img').src=$('img').src;$('zoom').classList.add('on')};$('zoom').onclick=()=>$('zoom').classList.remove('on');
 $('list').onclick=e=>{const it=e.target.closest('.it');if(it){sel_(+it.dataset.k);showList(false)}};
 let lv=false;function showList(v){lv=v;$('list').style.display=v?'block':'none';$('card').style.display=v?'none':'block';$('tog').textContent=v?'Card':'List'}
 $('tog').onclick=()=>showList(!lv);
